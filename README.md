@@ -1,8 +1,8 @@
-# vinext-starter
+# productdesign
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Luminoire AutoCare branded ecommerce redesign with a conversion-focused product page, responsive media gallery, bundle offers, product education, reviews, and mobile purchase controls.
+
+Built on [vinext](https://github.com/cloudflare/vinext).
 
 ## Prerequisites
 

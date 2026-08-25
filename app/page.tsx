@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
+import GlobalHeader from "./components/GlobalHeader";
 
 const features = [
   { number: "01", title: "Cabin detailing", body: "Reach seat rails, stitching and console seams without dragging a shop vacuum across the driveway.", image: "/images/luminoire-cleaning-light.png", alt: "Cleaning a light car interior with Luminoire AutoCare" },
@@ -17,7 +18,6 @@ const faqs = [
 ];
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [cartQuantity, setCartQuantity] = useState(0);
@@ -26,7 +26,7 @@ export default function Home() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setCartOpen(false); setMenuOpen(false); }
+      if (event.key === "Escape") setCartOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -46,26 +46,7 @@ export default function Home() {
     <main>
       <div className="announcement">Complimentary U.S. shipping on orders over $50</div>
 
-      <header className="site-header">
-        <a className="wordmark" href="#top" aria-label="Luminoire home">LUMINOIRE</a>
-        <nav aria-label="Main navigation">
-          <a href="#product">The AutoCare</a>
-          <a href="#technology">Technology</a>
-          <a href="#story">Our Story</a>
-        </nav>
-        <div className="header-actions">
-          <button className="bag-button" type="button" onClick={() => setCartOpen(true)} aria-label={`Open bag with ${cartQuantity} items`}>Bag <span>{cartQuantity}</span></button>
-          <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation">{menuOpen ? "Close" : "Menu"}</button>
-        </div>
-      </header>
-
-      {menuOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
-          <a href="#product" onClick={() => setMenuOpen(false)}>The AutoCare</a>
-          <a href="#technology" onClick={() => setMenuOpen(false)}>Technology</a>
-          <a href="#story" onClick={() => setMenuOpen(false)}>Our Story</a>
-        </nav>
-      )}
+      <GlobalHeader cartCount={cartQuantity} onCartOpen={() => setCartOpen(true)} />
 
       <section className="hero" id="top">
         <div className="hero-copy">
@@ -73,7 +54,7 @@ export default function Home() {
           <h1>Your car deserves better than a quick clean.</h1>
           <p className="hero-lede">Pro-level suction and precision air in one beautifully compact tool. Designed for drivers who notice every detail.</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#product">Discover AutoCare</a>
+            <a className="primary-button" href="/products/autocare">Discover AutoCare</a>
             <a className="text-link" href="#technology">Explore the engineering <span aria-hidden="true">→</span></a>
           </div>
           <div className="hero-proof" aria-label="Product highlights"><span>19,500 Pa</span><span>30 min runtime</span><span>2-in-1 airflow</span></div>
@@ -132,7 +113,7 @@ export default function Home() {
 
       <section className="story-section" id="story">
         <p className="eyebrow">The Luminoire standard</p>
-        <div className="story-grid"><h2>Made by people who have spent a decade noticing the details.</h2><div><p>Luminoire began in the automotive industry, across thousands of vehicles and one recurring frustration: the tools small enough to keep close rarely worked hard enough to earn their place.</p><p>So we went back to what matters—motor performance, battery efficiency, filtration and ergonomics. The result is a tool meant to impress every time you reach for it, not only when you open the box.</p><a className="text-link" href="#product">Meet AutoCare <span aria-hidden="true">→</span></a></div></div>
+          <div className="story-grid"><h2>Made by people who have spent a decade noticing the details.</h2><div><p>Luminoire began in the automotive industry, across thousands of vehicles and one recurring frustration: the tools small enough to keep close rarely worked hard enough to earn their place.</p><p>So we went back to what matters—motor performance, battery efficiency, filtration and ergonomics. The result is a tool meant to impress every time you reach for it, not only when you open the box.</p><a className="text-link" href="/products/autocare">Meet AutoCare <span aria-hidden="true">→</span></a></div></div>
       </section>
 
       <section className="faq-section">
@@ -155,7 +136,7 @@ export default function Home() {
 
       <footer>
         <div className="footer-brand"><a className="wordmark" href="#top">LUMINOIRE</a><p>Clean smarter. Drive better.</p></div>
-        <div><h3>Explore</h3><a href="#product">AutoCare</a><a href="#technology">Technology</a><a href="#story">Our Story</a><a href="#top">FAQ</a></div>
+        <div><h3>Explore</h3><a href="/products/autocare">AutoCare</a><a href="#technology">Technology</a><a href="#story">Our Story</a><a href="#top">FAQ</a></div>
         <div><h3>Support</h3><a href="mailto:support@luminoire.us">Contact</a><a href="#top">Shipping</a><a href="#top">Returns</a><a href="#top">Track order</a></div>
         <div className="footer-contact"><h3>Questions?</h3><a href="mailto:support@luminoire.us">support@luminoire.us</a><a href="tel:+18632663410">+1 (863) 266-3410</a></div>
         <div className="footer-bottom"><span>© 2026 Luminoire</span><span>Designed for the drive.</span></div>

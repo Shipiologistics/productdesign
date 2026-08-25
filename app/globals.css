@@ -385,7 +385,7 @@ footer > div:not(.footer-brand):not(.footer-bottom) { display:flex; flex-directi
 .science-section { padding:130px 4vw 0; background:#11120f; color:#f6f5f0; overflow:hidden; }
 .science-heading { display:grid; grid-template-columns:.65fr 1.65fr .7fr; gap:5vw; align-items:start; margin-bottom:65px; }
 .science-heading > p,.mode-heading > p,.filter-copy > p,.proof-heading > p,.attachment-copy > p,.new-compare-heading > p,.photo-review-heading > p { margin:10px 0 0; color:#95988f; font-size:9px; text-transform:uppercase; letter-spacing:.15em; font-weight:650; }
-.science-heading h2,.mode-heading h2,.filter-copy h2,.proof-heading h2,.attachment-copy h2,.new-compare-heading h2,.photo-review-heading h2,.risk-reversal h2 { margin:0; font-size:clamp(44px,5.4vw,84px); line-height:.94; letter-spacing:-.058em; font-weight:520; }
+.science-heading h2,.mode-heading h2,.filter-copy h2,.proof-heading h2,.attachment-copy h2,.new-compare-heading h2,.photo-review-heading h2,.risk-reversal h2 { margin:0; font-size:clamp(44px,5.4vw,72px); line-height:.94; letter-spacing:-.058em; font-weight:520; }
 .science-heading > span,.proof-heading > span,.new-compare-heading > span { color:#a8aaa3; font-size:12px; line-height:1.7; }
 .science-scroll { position:relative; display:block; margin:0 -4vw; }
 .science-visual { position:relative; height:calc(100vh - 48px); min-height:620px; background:#090a08; overflow:hidden; }
@@ -450,7 +450,7 @@ footer > div:not(.footer-brand):not(.footer-bottom) { display:flex; flex-directi
 .new-compare-heading { display:grid; grid-template-columns:.65fr 1.6fr .75fr; gap:5vw; margin-bottom:65px; }
 .new-compare-heading > p { color:#70726b; }
 .new-compare-heading > span { color:#696b64; }
-.new-compare-table { max-width:1200px; margin-left:auto; border-top:1px solid #171814; }
+.new-compare-table { max-width:1200px; margin-left:auto; margin-right:auto; border-top:1px solid #171814; }
 .new-compare-row { min-height:68px; display:grid; grid-template-columns:1.1fr 1fr 1fr; align-items:center; gap:20px; border-bottom:1px solid #d8d8d2; font-size:11px; }
 .new-compare-row strong { align-self:stretch; display:flex; align-items:center; gap:10px; padding:0 22px; background:#f3f2ed; }
 .new-compare-row strong i { display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:var(--acid); font-style:normal; font-size:9px; }
@@ -533,6 +533,50 @@ footer > div:not(.footer-brand):not(.footer-bottom) { display:flex; flex-directi
   .photo-review-grid blockquote { flex:0 0 86vw; scroll-snap-align:start; }
   .review-quote { min-height:240px; }
   .risk-reversal { padding:82px 20px; grid-template-columns:1fr; gap:42px; }
+}
+
+/* Keep editorial sections composed on wide and ultrawide displays. */
+@media (min-width:1600px) {
+  .science-heading,.mode-heading,.proof-heading,.new-compare-heading,.photo-review-heading {
+    max-width:1500px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .science-heading,.proof-heading,.new-compare-heading,.photo-review-heading {
+    grid-template-columns:220px minmax(0,1fr) 320px;
+    gap:clamp(32px,3vw,52px);
+  }
+  .mode-heading {
+    grid-template-columns:220px minmax(0,1fr);
+    gap:clamp(32px,3vw,52px);
+  }
+  .science-heading h2,.mode-heading h2,.filter-copy h2,.proof-heading h2,.attachment-copy h2,.new-compare-heading h2,.photo-review-heading h2,.risk-reversal h2 {
+    font-size:clamp(52px,4.2vw,72px);
+  }
+  .filter-lab,.attachment-lab {
+    width:min(100%,1500px);
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .filter-lab { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .filter-copy { padding-left:clamp(64px,5vw,88px); padding-right:clamp(64px,5vw,88px); }
+  .attachment-copy { padding-left:clamp(56px,4vw,76px); padding-right:clamp(56px,4vw,76px); }
+  .mode-grid { max-width:1320px; }
+  .proof-videos,.photo-review-grid {
+    width:min(100%,1400px);
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .new-compare-table {
+    width:min(100%,1200px);
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .new-compare-section,.pdp-faq,.risk-reversal,.pdp-final {
+    padding-left:max(4vw,calc((100vw - 1500px)/2));
+    padding-right:max(4vw,calc((100vw - 1500px)/2));
+  }
+  .pdp-faq { gap:clamp(70px,7vw,120px); }
 }
 
 /* Product-page readability pass: remove ant-sized microcopy */

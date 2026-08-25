@@ -14,14 +14,14 @@ const bundles: Bundle[] = [
 ];
 
 const media = [
-  { type: "image", src: "/images/luminoire-hero.png", alt: "Luminoire AutoCare in a warm premium studio" },
-  { type: "video", src: "/videos/demo-1.mp4", alt: "Luminoire AutoCare cleaning demonstration" },
-  { type: "image", src: "/product/product-kit.png", alt: "Luminoire AutoCare used for everyday cleanup" },
-  { type: "video", src: "/videos/demo-2.mp4", alt: "Luminoire AutoCare real-world test" },
-  { type: "image", src: "/product/product-detail-3.png", alt: "Luminoire AutoCare stored inside a car" },
-  { type: "image", src: "/product/product-lifestyle-v2.png", alt: "Luminoire AutoCare vacuum and air duster complete attachment system" },
-  { type: "video", src: "/videos/demo-3.mp4", alt: "Luminoire AutoCare care walkthrough" },
-  { type: "image", src: "/product/product-in-box.jpg", alt: "Everything included with Luminoire AutoCare" },
+  { type: "image", src: "/product/gallery/luminoire-hero.webp", thumbnail: "/product/gallery/thumb-hero.webp", alt: "Luminoire AutoCare in a warm premium studio" },
+  { type: "video", src: "/videos/demo-1.mp4", thumbnail: "/product/gallery/demo-1-poster.jpg", alt: "Luminoire AutoCare cleaning demonstration" },
+  { type: "image", src: "/product/gallery/product-kit.webp", thumbnail: "/product/gallery/thumb-kit.webp", alt: "Luminoire AutoCare used for everyday cleanup" },
+  { type: "video", src: "/videos/demo-2.mp4", thumbnail: "/product/gallery/demo-2-poster.jpg", alt: "Luminoire AutoCare real-world test" },
+  { type: "image", src: "/product/gallery/product-detail-3.webp", thumbnail: "/product/gallery/thumb-detail-3.webp", alt: "Luminoire AutoCare stored inside a car" },
+  { type: "image", src: "/product/gallery/product-lifestyle-v2.webp", thumbnail: "/product/gallery/thumb-lifestyle.webp", alt: "Luminoire AutoCare vacuum and air duster complete attachment system" },
+  { type: "video", src: "/videos/demo-3.mp4", thumbnail: "/product/gallery/demo-3-poster.jpg", alt: "Luminoire AutoCare care walkthrough" },
+  { type: "image", src: "/product/gallery/product-in-box.webp", thumbnail: "/product/gallery/thumb-in-box.webp", alt: "Everything included with Luminoire AutoCare" },
 ];
 
 const details = [
@@ -139,16 +139,17 @@ export default function ProductPage() {
         <div className="pdp-media">
           <div className="pdp-media-main">
             {media[activeMedia].type === "video" ? (
-              <video key={media[activeMedia].src} src={media[activeMedia].src} aria-label={media[activeMedia].alt} autoPlay muted loop playsInline controls />
+              <video key={media[activeMedia].src} src={media[activeMedia].src} poster={media[activeMedia].thumbnail} aria-label={media[activeMedia].alt} autoPlay muted loop playsInline controls preload="metadata" />
             ) : (
-              <Image key={media[activeMedia].src} src={media[activeMedia].src} alt={media[activeMedia].alt} fill priority={activeMedia === 0} sizes="(max-width: 900px) 100vw, 56vw" style={{ objectFit: "contain", objectPosition: "center center" }} />
+              <Image key={media[activeMedia].src} src={media[activeMedia].src} alt={media[activeMedia].alt} fill priority={activeMedia === 0} unoptimized sizes="(max-width: 900px) 100vw, 56vw" style={{ objectFit: "contain", objectPosition: "center center" }} />
             )}
             <div className="pdp-media-count">{String(activeMedia + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}</div>
           </div>
           <div className="pdp-thumbs" aria-label="Product media gallery">
             {media.map((item, index) => (
               <button className={activeMedia === index ? "active" : ""} type="button" key={item.src} onClick={() => setActiveMedia(index)} aria-label={`View ${item.alt}`}>
-                {item.type === "video" ? <><video src={`${item.src}#t=0.1`} muted playsInline preload="metadata" /><span className="play-badge">▶</span></> : <Image src={item.src} alt="" fill sizes="100px" />}
+                <Image src={item.thumbnail} alt="" fill unoptimized sizes="100px" />
+                {item.type === "video" ? <span className="play-badge">▶</span> : null}
               </button>
             ))}
           </div>
@@ -205,7 +206,7 @@ export default function ProductPage() {
         <div className="mode-grid"><article className="mode-card"><div className="mode-image"><Image src="/images/luminoire-cleaning-light.png" alt="Luminoire Eco mode cleaning crumbs from light upholstery" fill sizes="(max-width: 800px) 100vw, 50vw" /></div><div className="mode-copy"><span>Eco / 10,000Pa</span><h3>The everyday pass.</h3><p>Dust, crumbs and console debris come up without spending the whole charge. This is the mode for the weekly cabin reset.</p><ul><li>Dashboard dust</li><li>Fresh crumbs</li><li>Floor-mat debris</li></ul></div></article><article className="mode-card dark"><div className="mode-image"><Image src="/images/luminoire-cleaning-dark.png" alt="Luminoire Max mode lifting grit from dark car upholstery" fill sizes="(max-width: 800px) 100vw, 50vw" /></div><div className="mode-copy"><span>Max / 19,500Pa</span><h3>For what worked its way in.</h3><p>Switch to Max when pet hair, sand and grit have settled into fabric. More lift means fewer passes over the same spot.</p><ul><li>Beach sand</li><li>Pet hair</li><li>Seat-rail grit</li></ul></div></article></div>
       </section>
 
-      <section className="filter-lab">
+      <section className="filter-lab" id="filtration">
         <div className="filter-photo"><Image src="/product/product-filter-care-v2.png" alt="Luminoire AutoCare dust chamber with a washable HEPA filter being removed and the included spare beside it" fill sizes="(max-width: 900px) 100vw, 48vw" /></div>
         <div className="filter-copy"><p>The filtration path</p><h2>The dust stays in the cup, not back on your dash.</h2><span className="filter-lede">A clear, detachable chamber makes the mess visible. The washable HEPA element sits in the exhaust path so captured fine particles stay captured.</span><ol><li><b>01</b><div><strong>Separate</strong><span>Open the cup without touching the collected debris.</span></div></li><li><b>02</b><div><strong>Rinse</strong><span>Run the HEPA element under clean water. There is no disposable filter habit.</span></div></li><li><b>03</b><div><strong>Rotate</strong><span>Let one filter dry completely while the included spare keeps AutoCare ready.</span></div></li></ol></div>
       </section>
@@ -220,7 +221,7 @@ export default function ProductPage() {
         <div className="attachment-image"><Image src="/product/product-lifestyle-v2.png" alt="Luminoire AutoCare with its complete attachment system" fill sizes="(max-width: 900px) 100vw, 55vw" /></div>
       </section>
 
-      <section className="new-compare-section">
+      <section className="new-compare-section" id="comparison">
         <div className="new-compare-heading"><p>Why AutoCare</p><h2>Not another weak glove-box vacuum.</h2><span>The difference is not a louder product page. It is the hardware, everyday usability and protection after purchase.</span></div>
         <div className="new-compare-table" role="table" aria-label="Luminoire compared with typical handheld vacuums"><div className="new-compare-row head" role="row"><span>What matters</span><strong>Luminoire AutoCare</strong><span>Typical mini vacuum</span></div>{[["Motor","130W brushless","Basic brushed motor"],["Max suction","19,500Pa","Often under 10,000Pa"],["Functions","Vacuum + precision air","Vacuum only"],["Power","USB-C · 5000mAh","Proprietary cable"],["Filtration","2 washable HEPA filters","Single replaceable filter"],["Protection","30-day returns · 1-year warranty","Varies"]].map((row) => <div className="new-compare-row" role="row" key={row[0]}><span>{row[0]}</span><strong><i>✓</i>{row[1]}</strong><span>{row[2]}</span></div>)}</div>
       </section>

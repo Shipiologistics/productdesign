@@ -16,6 +16,17 @@ npm run dev
 npm run build
 ```
 
+## Vercel deployment
+
+Import `Shipiologistics/productdesign` into Vercel and keep the repository root as the Root Directory. The included `vercel.json` selects the Next.js preset and runs `npm run build`; no custom Output Directory or route rewrites are required.
+
+Production routes:
+
+- `/`
+- `/products/autocare`
+
+The previous Sites/vinext runtime remains available through `npm run dev:sites`, `npm run build:sites`, and `npm run start:sites`.
+
 This starter does not use `wrangler.jsonc`.
 
 ## Included Shape
